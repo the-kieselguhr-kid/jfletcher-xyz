@@ -135,7 +135,6 @@ CSS = """
   .source { margin-top: 64px; padding-top: 20px; border-top: 1px solid #D8D5CE; color: #6E6E6A; font-size: 15px; }
   .source a { text-decoration: underline; }
   h2.sec { display: flex; align-items: center; gap: 10px; }
-  h2.sec.title { font: 600 20px/1.3 "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.01em; text-transform: none; color: #17191A; }
   h2.sec svg { width: 23px; height: 23px; flex: 0 0 auto; }
   .rows li.showrow { display: flex; align-items: center; }
   .rows li.showrow a.main { flex: 1 1 auto; }
@@ -516,7 +515,7 @@ def build_home(shows, arts):
 <ul class="rows" style="margin-top:0">
 {chr(10).join(rows)}
 </ul>{writings}
-<h2 class="sec title">{ICON_PERSON}CDO Sapient Middle East, VP of Experience Design at Publicis Sapient.</h2>
+<h2 class="sec">{ICON_PERSON}CDO Sapient Middle East, VP of Experience Design at Publicis Sapient.</h2>
 <ul class="rows" style="margin-top:0">
 <li><a href="{esc(LINKEDIN)}"><span class="title">LinkedIn</span><span class="aside">in/joefletcher2</span></a></li>
 </ul>"""
