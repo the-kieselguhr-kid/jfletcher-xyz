@@ -89,7 +89,7 @@ CSS = """
     color: #17191A;
     font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
     font-size: 15.5px;
-    line-height: 1.78;
+    line-height: 2.05;
     -webkit-font-smoothing: antialiased;
   }
   main { max-width: 740px; margin: 0 auto; padding: 120px 24px 96px; }
@@ -518,7 +518,7 @@ def build_home(shows, arts):
         writings = f"""
 <h2 class="sec">{ICON_PAGE}Writings</h2>
 <ul class="rows" style="margin-top:0">
-<li><a href="writings/index.html"><span class="title">CDO Publicis Sapient Middle East</span><span class="aside">{esc(aside)}</span></a></li>
+<li><a href="writings/index.html"><span class="title">Starting and selling a Design Studio</span><span class="aside">{esc(aside)}</span></a></li>
 </ul>"""
     musings = f"""
 <h2 class="sec">{ICON_THOUGHT}Musings</h2>
