@@ -64,6 +64,11 @@ ICON_PERSON = _icon([
     "M24 6.2c3.4-.2 5.8 2 5.9 5.3.1 3.4-2.3 5.7-5.7 5.8-3.4.1-5.9-2.1-6-5.5-.1-3.4 2.4-5.6 5.8-5.6z",
     "M10.5 40.5c.8-7.8 6-12 13.6-12.2 7.5-.2 12.7 4.1 13.5 11.8",
 ])
+ICON_THOUGHT = _icon([
+    "M11.2 8.6c8.6-.3 17.2-.3 25.8.1 1.7.1 2.7 1.1 2.7 2.8.2 5 .2 10-.1 15-.1 1.7-1.1 2.7-2.8 2.7-5.2.2-10.4.2-15.6 0l-8.3 7.1c.1-2.4.1-4.8 0-7.2-1.9 0-3.9 0-5.8-.1-1.7-.1-2.7-1.1-2.7-2.8-.2-5-.2-10 .1-15 .1-1.7 1.1-2.7 2.8-2.7z",
+    "M15.5 17.5c6-.2 12-.2 18 0",
+    "M15.5 24.5c4-.2 8-.2 12 0",
+])
 ICON_SPOTIFY = _icon([
     "M24 6.6c9.8-.2 17.2 7 17.4 17.2.2 10-7.3 17.5-17.2 17.6-9.9.2-17.4-7.2-17.6-17.2-.2-10 7.4-17.4 17.4-17.6z",
     "M15.5 19.5c5.8-2 12.3-1.8 17.9.6",
@@ -71,7 +76,7 @@ ICON_SPOTIFY = _icon([
     "M18.2 32.6c4-1.3 8.4-1.2 12.2.4",
 ], width=2.1)
 
-INTRO = "Conversations on design, technology and the people caught in between, archived in full."
+INTRO = "Conversations on design, technology, and the people caught in between."
 
 # --------------------------------------------------------------------------
 # Template
@@ -112,6 +117,9 @@ CSS = """
   audio { display: block; margin: 0 0 48px; }
   .rows { list-style: none; margin-top: 56px; border-bottom: 1px solid #D8D5CE; }
   .rows li { border-top: 1px solid #D8D5CE; }
+  .musings { margin-top: 8px; }
+  .musings img { display: block; width: 100%; height: auto; margin-bottom: 32px; }
+  .musings img:last-child { margin-bottom: 0; }
   .rows a {
     display: flex; align-items: baseline; gap: 20px;
     padding: 18px 0;
@@ -490,12 +498,16 @@ def build_home(shows, arts):
     for show in shows:
         n = len(show["episodes"])
         aside = " · ".join(x for x in (years_active(show), f"{n} episode{'s' if n != 1 else ''}") if x)
+        dname = show["name"]
+        if show["slug"] == "cognition-drift":
+            dname = "Cognition Drift - recorded weekly"
+            aside = "2025 - Present"
         spot = SPOTIFY.get(show["slug"], "")
         spot_html = (f'<a class="spot" href="{esc(spot)}" target="_blank" rel="noopener" aria-label="{esc(show["name"])} on Spotify" '
                      f'title="Listen on Spotify">{ICON_SPOTIFY}</a>') if spot else ""
         rows.append(
             f'<li class="showrow"><a class="main" href="podcasts/{esc(show["slug"])}/index.html">'
-            f'<span class="title">{esc(show["name"])}</span>'
+            f'<span class="title">{esc(dname)}</span>'
             f'<span class="aside">{esc(aside)}</span></a>{spot_html}</li>'
         )
     writings = ""
@@ -506,15 +518,22 @@ def build_home(shows, arts):
         writings = f"""
 <h2 class="sec">{ICON_PAGE}Writings</h2>
 <ul class="rows" style="margin-top:0">
-<li><a href="writings/index.html"><span class="title">Essays on building design companies</span><span class="aside">{esc(aside)}</span></a></li>
+<li><a href="writings/index.html"><span class="title">CDO Publicis Sapient Middle East</span><span class="aside">{esc(aside)}</span></a></li>
 </ul>"""
+    musings = f"""
+<h2 class="sec">{ICON_THOUGHT}Musings: Capturing thoughts from Sapient</h2>
+<div class="musings">
+<img src="images/musings-juice.jpg" alt="Juice - AI rant">
+<img src="images/musings-muse.jpg" alt="Muse charm rant">
+<img src="images/musings-clarity-matrix.jpg" alt="Clarity matrix for automation">
+</div>"""
     body = f"""
-<h1>Joe</h1>
+<h1>Joe.</h1>
 <p class="intro">{esc(INTRO)}</p>
 <h2 class="sec">{ICON_MIC}Podcasts</h2>
 <ul class="rows" style="margin-top:0">
 {chr(10).join(rows)}
-</ul>{writings}
+</ul>{writings}{musings}
 <h2 class="sec">{ICON_PERSON}CDO Sapient Middle East, VP of Experience Design at Publicis Sapient.</h2>
 <ul class="rows" style="margin-top:0">
 <li><a href="{esc(LINKEDIN)}"><span class="title">LinkedIn</span><span class="aside">in/joefletcher2</span></a></li>
