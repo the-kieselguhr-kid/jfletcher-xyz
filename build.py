@@ -532,7 +532,7 @@ def build_home(shows, arts):
 <ul class="rows" style="margin-top:0">
 {chr(10).join(rows)}
 </ul>{writings}{musings}
-<h2 class="sec">{ICON_PERSON}CDO Sapient Middle East, VP of Experience Design at Publicis Sapient.</h2>
+<h2 class="sec">{ICON_PERSON}CDO Publicis Sapient Middle East</h2>
 <ul class="rows" style="margin-top:0">
 <li><a href="{esc(LINKEDIN)}"><span class="title">LinkedIn</span><span class="aside">in/joefletcher2</span></a></li>
 </ul>"""
