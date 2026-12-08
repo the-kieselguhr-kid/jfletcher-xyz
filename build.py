@@ -83,8 +83,8 @@ CSS = """
     background: #EFEEE9;
     color: #17191A;
     font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.55;
+    font-size: 15.5px;
+    line-height: 1.78;
     -webkit-font-smoothing: antialiased;
   }
   main { max-width: 740px; margin: 0 auto; padding: 120px 24px 96px; }
@@ -125,7 +125,7 @@ CSS = """
   .article p { margin-bottom: 1em; }
   .article a { text-decoration: underline; }
   .article ul, .article ol { margin: 0 0 1em 1.25em; }
-  .article li { margin-bottom: 0.4em; }
+  .article li { margin-bottom: 0.52em; }
   .article h2 { font-size: 22px; font-weight: 600; text-transform: none; letter-spacing: -0.01em; color: #17191A; margin: 1.8em 0 0.6em; }
   .article blockquote { border-left: 2px solid #D8D5CE; padding-left: 1em; color: #6E6E6A; margin: 0 0 1em; }
   .article figure { margin: 2em 0; }
@@ -142,7 +142,7 @@ CSS = """
   .rows a.spot svg { display: block; width: 24px; height: 24px; }
   .rows a.spot:hover svg { opacity: 0.55; }
   .prose p { margin-bottom: 1em; }
-  .prose p.li { margin-bottom: 0.3em; padding-left: 1em; text-indent: -1em; }
+  .prose p.li { margin-bottom: 0.39em; padding-left: 1em; text-indent: -1em; }
   .prose h3 { font-size: 17px; font-weight: 600; margin: 1.6em 0 0.6em; }
   .transcript { font-size: 16px; }
   @media (max-width: 600px) {
@@ -455,7 +455,7 @@ def build_episode(show, ep):
         if body:
             parts.append(f'<h2>Transcript</h2>\n<div class="prose transcript">\n{body}\n</div>')
     plain = " ".join(html_to_paragraphs(ep["description"]))
-    return page(f"{ep['title']} — {show['name']}", plain or show["name"], "\n".join(parts))
+    return page(f"{ep['title']} - {show['name']}", plain or show["name"], "\n".join(parts))
 
 
 def build_show_index(show):
@@ -475,7 +475,7 @@ def build_show_index(show):
 <ul class="rows" style="margin-top:0">
 {chr(10).join(rows)}
 </ul>"""
-    return page(f"{show['name']} — jfletcher.xyz", show["description"], body)
+    return page(f"{show['name']} - jfletcher.xyz", show["description"], body)
 
 
 def years_active(show):
@@ -519,7 +519,7 @@ def build_home(shows, arts):
 <ul class="rows" style="margin-top:0">
 <li><a href="{esc(LINKEDIN)}"><span class="title">LinkedIn</span><span class="aside">in/joefletcher2</span></a></li>
 </ul>"""
-    return page("Joe Fletcher — jfletcher.xyz", INTRO, body)
+    return page("Joe Fletcher - jfletcher.xyz", INTRO, body)
 
 
 def load_writings():
@@ -584,7 +584,7 @@ def build_article_page(a, arts, is_hub=False):
     if a.get("medium_url"):
         parts.append(f'<p class="source">Originally published on <a href="{esc(a["medium_url"])}">Medium</a>.</p>')
     desc = truncate(re.sub(r"<[^>]+>", " ", a["body_html"]), 160)
-    return page(f"{a['title']} — jfletcher.xyz", desc, "\n".join(parts))
+    return page(f"{a['title']} - jfletcher.xyz", desc, "\n".join(parts))
 
 
 def build_writings(arts):
