@@ -131,7 +131,8 @@ CSS = """
     font-variant-numeric: tabular-nums; white-space: nowrap;
   }
   .article p { margin-bottom: 1em; }
-  .article a { text-decoration: underline; }
+  .article a { color: #9C4A1A; text-decoration: none; }
+  .article a:hover { color: #7C2D0E; text-decoration: none; }
   .article ul, .article ol { margin: 0 0 1em 1.25em; }
   .article li { margin-bottom: 0.52em; }
   .article h2 { font-size: 22px; font-weight: 600; text-transform: none; letter-spacing: -0.01em; color: #17191A; margin: 1.8em 0 0.6em; }
@@ -141,7 +142,8 @@ CSS = """
   .article figcaption { font-size: 14px; color: #6E6E6A; margin-top: 8px; }
   .article hr { border: none; border-top: 1px solid #D8D5CE; margin: 2.5em 0; }
   .source { margin-top: 64px; padding-top: 20px; border-top: 1px solid #D8D5CE; color: #6E6E6A; font-size: 15px; }
-  .source a { text-decoration: underline; }
+  .source a { color: #9C4A1A; text-decoration: none; }
+  .source a:hover { color: #7C2D0E; text-decoration: none; }
   h2.sec { display: flex; align-items: center; gap: 10px; }
   h2.sec svg { width: 23px; height: 23px; flex: 0 0 auto; }
   .rows li.showrow { display: flex; align-items: center; }
