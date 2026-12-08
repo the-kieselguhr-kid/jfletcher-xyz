@@ -1,0 +1,4 @@
+Contact: https://www.linkedin.com/in/joefletcher2/
+Expires: 2027-12-08T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://jfletcher.xyz/.well-known/security.txt

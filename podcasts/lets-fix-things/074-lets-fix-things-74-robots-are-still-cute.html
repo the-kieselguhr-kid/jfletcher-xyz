@@ -9,10 +9,13 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: "Inter";
+    src: url("/fonts/inter-var.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: #EFEEE9;
@@ -78,6 +81,12 @@
   h2.sec svg { width: 23px; height: 23px; flex: 0 0 auto; }
   .rows li.showrow { display: flex; align-items: center; }
   .rows li.showrow a.main { flex: 1 1 auto; }
+  .rows li.showrow span.main {
+    display: flex; align-items: baseline; gap: 20px;
+    padding: 18px 0; flex: 1 1 auto;
+  }
+  .rows a.showlink { display: block; padding: 0; color: #9C4A1A; }
+  .rows a.showlink:hover { color: #7C2D0E; text-decoration: none; }
   .rows a.spot { display: block; padding: 14px 0 14px 18px; }
   .rows a.spot svg { display: block; width: 24px; height: 24px; }
   .rows a.spot:hover svg { opacity: 0.55; }
@@ -88,6 +97,7 @@
   @media (max-width: 600px) {
     main { padding: 72px 20px 64px; }
     .rows a { flex-direction: column; gap: 4px; }
+    .rows li.showrow span.main { flex-direction: column; gap: 4px; }
     .rows .num, .rows .aside { flex: none; text-align: left; white-space: normal; }
   }
 </style>
