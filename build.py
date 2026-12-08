@@ -94,32 +94,33 @@ CSS = """
     background: #EFEEE9;
     color: #17191A;
     font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
-    font-size: 15.5px;
-    line-height: 2.05;
+    font-size: 16px;
+    line-height: 1.625;
     -webkit-font-smoothing: antialiased;
   }
   main { max-width: 740px; margin: 0 auto; padding: 120px 24px 96px; }
   a { color: #17191A; text-decoration: none; }
   a:hover { text-decoration: underline; }
   h1 {
-    font-size: clamp(44px, 8vw, 60px);
+    font-size: clamp(36px, 8vw, 48px);
     font-weight: 500;
     letter-spacing: -0.03em;
     line-height: 1.04;
   }
   h2, .label {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     color: #7A7A76;
     line-height: 1.4;
   }
   h2 { margin: 64px 0 20px; }
   .label { display: inline-block; margin-bottom: 16px; }
   .label a { color: #7A7A76; }
+  .logo { display: block; height: 72px; width: auto; margin-bottom: 24px; }
   .intro { margin-top: 20px; color: #6E6E6A; max-width: 600px; }
-  .meta { margin-top: 16px; color: #6E6E6A; font-size: 15px; }
+  .meta { margin-top: 16px; color: #6E6E6A; font-size: 14px; }
   audio { display: block; margin: 0 0 48px; }
   .rows { list-style: none; margin-top: 56px; border-bottom: 1px solid #D8D5CE; }
   .rows li { border-top: 1px solid #D8D5CE; }
@@ -130,10 +131,10 @@ CSS = """
     display: flex; align-items: baseline; gap: 20px;
     padding: 18px 0;
   }
-  .rows .num { flex: 0 0 44px; color: #7A7A76; font-size: 15px; font-variant-numeric: tabular-nums; }
-  .rows .title { flex: 1 1 auto; font-weight: 400; }
+  .rows .num { flex: 0 0 44px; color: #7A7A76; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .rows .title { flex: 1 1 auto; font-weight: 400; font-size: 14px; }
   .rows .aside {
-    flex: 0 0 auto; color: #6E6E6A; font-size: 15px; text-align: right;
+    flex: 0 0 auto; color: #6E6E6A; font-size: 14px; text-align: right;
     font-variant-numeric: tabular-nums; white-space: nowrap;
   }
   .article p { margin-bottom: 1em; }
@@ -141,13 +142,13 @@ CSS = """
   .article a:hover { color: #7C2D0E; text-decoration: none; }
   .article ul, .article ol { margin: 0 0 1em 1.25em; }
   .article li { margin-bottom: 0.52em; }
-  .article h2 { font-size: 22px; font-weight: 600; text-transform: none; letter-spacing: -0.01em; color: #17191A; margin: 1.8em 0 0.6em; }
+  .article h2 { font-size: 20px; font-weight: 600; text-transform: none; letter-spacing: -0.01em; color: #17191A; margin: 1.8em 0 0.6em; }
   .article blockquote { border-left: 2px solid #D8D5CE; padding-left: 1em; color: #6E6E6A; margin: 0 0 1em; }
   .article figure { margin: 2em 0; }
   .article figure img { display: block; width: 100%; height: auto; }
   .article figcaption { font-size: 14px; color: #6E6E6A; margin-top: 8px; }
   .article hr { border: none; border-top: 1px solid #D8D5CE; margin: 2.5em 0; }
-  .source { margin-top: 64px; padding-top: 20px; border-top: 1px solid #D8D5CE; color: #6E6E6A; font-size: 15px; }
+  .source { margin-top: 64px; padding-top: 20px; border-top: 1px solid #D8D5CE; color: #6E6E6A; font-size: 14px; }
   .source a { color: #9C4A1A; text-decoration: none; }
   .source a:hover { color: #7C2D0E; text-decoration: none; }
   h2.sec { display: flex; align-items: center; gap: 10px; }
@@ -165,7 +166,7 @@ CSS = """
   .rows a.spot:hover svg { opacity: 0.55; }
   .prose p { margin-bottom: 1em; }
   .prose p.li { margin-bottom: 0.39em; padding-left: 1em; text-indent: -1em; }
-  .prose h3 { font-size: 17px; font-weight: 600; margin: 1.6em 0 0.6em; }
+  .prose h3 { font-size: 16px; font-weight: 600; margin: 1.6em 0 0.6em; }
   .transcript { font-size: 16px; }
   @media (max-width: 600px) {
     main { padding: 72px 20px 64px; }
@@ -538,6 +539,7 @@ def build_home(shows, arts):
 <li class="showrow"><span class="main"><a class="title showlink" href="musings/index.html">Capturing thoughts from Sapient</a></span></li>
 </ul>"""
     body = f"""
+<img class="logo" src="images/kieselguhr-logo.png" alt="Kieselguhr logo - a tiny tank-tracked car base loaded with dynamite">
 <h1>Joe.</h1>
 <p class="intro">{esc(INTRO)}</p>
 <h2 class="sec">{ICON_MIC}Podcasts</h2>
