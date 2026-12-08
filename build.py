@@ -131,7 +131,7 @@ CSS = """
     padding: 18px 0;
   }
   .rows .num { flex: 0 0 44px; color: #7A7A76; font-size: 15px; font-variant-numeric: tabular-nums; }
-  .rows .title { flex: 1 1 auto; font-weight: 500; }
+  .rows .title { flex: 1 1 auto; font-weight: 400; }
   .rows .aside {
     flex: 0 0 auto; color: #6E6E6A; font-size: 15px; text-align: right;
     font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -530,12 +530,12 @@ def build_home(shows, arts):
         writings = f"""
 <h2 class="sec">{ICON_PAGE}Writings</h2>
 <ul class="rows" style="margin-top:0">
-<li><a href="writings/index.html"><span class="title">Starting and selling a Design Studio</span><span class="aside">{esc(aside)}</span></a></li>
+<li class="showrow"><span class="main"><a class="title showlink" href="writings/index.html">Starting and selling a Design Studio</a><span class="aside">{esc(aside)}</span></span></li>
 </ul>"""
     musings = f"""
 <h2 class="sec">{ICON_THOUGHT}Musings</h2>
 <ul class="rows" style="margin-top:0">
-<li><a href="musings/index.html"><span class="title">Capturing thoughts from Sapient</span></a></li>
+<li class="showrow"><span class="main"><a class="title showlink" href="musings/index.html">Capturing thoughts from Sapient</a></span></li>
 </ul>"""
     body = f"""
 <h1>Joe.</h1>
@@ -546,7 +546,7 @@ def build_home(shows, arts):
 </ul>{writings}{musings}
 <h2 class="sec">{ICON_PERSON}CDO Publicis Sapient Middle East</h2>
 <ul class="rows" style="margin-top:0">
-<li><a href="{esc(LINKEDIN)}"><span class="title">LinkedIn</span><span class="aside">in/joefletcher2</span></a></li>
+<li class="showrow"><span class="main"><a class="title showlink" href="{esc(LINKEDIN)}">LinkedIn</a><span class="aside">in/joefletcher2</span></span></li>
 </ul>"""
     return page("Joe Fletcher - jfletcher.xyz", INTRO, body)
 
