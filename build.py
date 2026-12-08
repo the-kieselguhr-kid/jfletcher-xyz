@@ -521,12 +521,10 @@ def build_home(shows, arts):
 <li><a href="writings/index.html"><span class="title">CDO Publicis Sapient Middle East</span><span class="aside">{esc(aside)}</span></a></li>
 </ul>"""
     musings = f"""
-<h2 class="sec">{ICON_THOUGHT}Musings: Capturing thoughts from Sapient</h2>
-<div class="musings">
-<img src="images/musings-juice.jpg" alt="Juice - AI rant">
-<img src="images/musings-muse.jpg" alt="Muse charm rant">
-<img src="images/musings-clarity-matrix.jpg" alt="Clarity matrix for automation">
-</div>"""
+<h2 class="sec">{ICON_THOUGHT}Musings</h2>
+<ul class="rows" style="margin-top:0">
+<li><a href="musings/index.html"><span class="title">Capturing thoughts from Sapient</span></a></li>
+</ul>"""
     body = f"""
 <h1>Joe.</h1>
 <p class="intro">{esc(INTRO)}</p>
@@ -539,6 +537,19 @@ def build_home(shows, arts):
 <li><a href="{esc(LINKEDIN)}"><span class="title">LinkedIn</span><span class="aside">in/joefletcher2</span></a></li>
 </ul>"""
     return page("Joe Fletcher - jfletcher.xyz", INTRO, body)
+
+
+def build_musings():
+    body = """
+<span class="label"><a href="../index.html">Home</a></span>
+<h1>Musings</h1>
+<p class="intro">Capturing thoughts from Sapient.</p>
+<div class="musings">
+<img src="../images/musings-juice.jpg" alt="Juice - AI rant">
+<img src="../images/musings-muse.jpg" alt="Muse charm rant">
+<img src="../images/musings-clarity-matrix.jpg" alt="Clarity matrix for automation">
+</div>"""
+    return page("Musings - jfletcher.xyz", "Capturing thoughts from Sapient.", body)
 
 
 def load_writings():
@@ -701,6 +712,8 @@ def main():
     arts = load_writings()
     w_written = build_writings(arts) if arts else 0
     written += write_if_changed(SITE / "index.html", build_home(shows, arts))
+    (SITE / "musings").mkdir(exist_ok=True)
+    written += write_if_changed(SITE / "musings" / "index.html", build_musings())
 
     print("jfletcher.xyz podcast build")
     print("=" * 27)
@@ -716,7 +729,7 @@ def main():
         print(f"\nSKIPPED {s}")
     if arts:
         print(f"\nWritings: {len(arts)} article(s) mirrored; {w_written} file(s) changed")
-    total = sum(r[1] for r in report) + 1 + len(arts)
+    total = sum(r[1] for r in report) + 2 + len(arts)
     print(f"\nTotal: {total} pages (incl. home); {written} file(s) changed this run.")
     return 0
 
