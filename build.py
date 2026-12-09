@@ -550,9 +550,9 @@ def build_home(shows, arts):
 <li class="showrow"><span class="main"><a class="title showlink" href="writings/index.html">Starting and selling a Design Studio</a><span class="aside">{esc(aside)}</span></span></li>
 </ul>"""
     musings = f"""
-<h2 class="sec">{ICON_THOUGHT}Musings</h2>
+<h2 class="sec">{ICON_THOUGHT}Conversations from Sapient</h2>
 <ul class="rows" style="margin-top:0">
-<li class="showrow"><span class="main"><a class="title showlink" href="musings/index.html">Capturing thoughts from Sapient</a></span></li>
+<li class="showrow"><span class="main"><a class="title showlink" href="musings/index.html">Capturing interesting conversations had over Teams at Publicis Sapient</a></span></li>
 </ul>"""
     body = f"""
 <img class="logo" src="images/kieselguhr-logo.png" alt="Kieselguhr logo - a tiny tank-tracked car base loaded with dynamite">
@@ -721,14 +721,14 @@ def _musing_posts():
                '<span class="note">[Photo of an Eames chair in the original.]</span>')
     )
     return [
+        {"title": "This is what great design should be", "img": "musings-dynamic-interfaces.jpg",
+         "alt": "Dynamic interfaces - chat with Haaris Mohammed", "body": dynamic},
         {"title": "Juice, and what design actually is", "img": "musings-juice.jpg",
          "alt": "Juice - AI rant", "body": juice},
         {"title": "Convenience is greater than anything", "img": "musings-muse.jpg",
          "alt": "Muse charm rant", "body": muse_post},
         {"title": "Three questions before you automate", "img": "musings-clarity-matrix.jpg",
          "alt": "Clarity matrix for automation", "body": clarity},
-        {"title": "This is what great design should be", "img": "musings-dynamic-interfaces.jpg",
-         "alt": "Dynamic interfaces - chat with Haaris Mohammed", "body": dynamic},
     ]
 
 
@@ -742,9 +742,9 @@ def build_musings():
 </article>""")
     body = """
 <span class="label"><a href="../index.html">Home</a></span>
-<h1>Musings</h1>
-<p class="intro">Capturing thoughts from Sapient.</p>""" + "".join(posts)
-    return page("Musings - jfletcher.xyz", "Capturing thoughts from Sapient.", body)
+<h1>Conversations from Sapient</h1>
+<p class="intro">Capturing interesting conversations had over Teams at Publicis Sapient.</p>""" + "".join(posts)
+    return page("Conversations from Sapient - jfletcher.xyz", "Capturing interesting conversations had over Teams at Publicis Sapient.", body)
 
 
 def load_writings():
