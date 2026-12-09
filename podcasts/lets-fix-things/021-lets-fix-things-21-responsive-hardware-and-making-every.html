@@ -106,7 +106,6 @@
   .prose p { margin-bottom: 1em; }
   .prose p.li { margin-bottom: 0.39em; padding-left: 1em; text-indent: -1em; }
   .prose h3 { font-size: 16px; font-weight: 600; margin: 1.6em 0 0.6em; }
-  .transcript { font-size: 16px; }
   @media (max-width: 600px) {
     main { padding: 72px 20px 64px; }
     .rows a { flex-direction: column; gap: 4px; }
@@ -122,7 +121,7 @@
 <h1>Let&#x27;s fix things 21 - Responsive hardware and making every space personal</h1>
 <p class="meta">Episode 21 · 23 Oct 2016 · 36 min</p>
 <h2>Notes</h2>
-<div class="prose">
+<div class="prose article reading">
 <p>Opening with news of the IoT DDOS attack, they discuss the need for security in IoT, and why designers should pay attention to how devices are set up. They discuss the new Kodak phone (nee camera) engaging in a short discussion that the entire premise appears backward facing.</p>
 <p>Note: We recommend watching the Nintendo Switch video: First Look at Nintendo Switch - https://www.youtube.com/watch?v=f5uik5fgIaI</p>
 <p>In the main topic, Joe and Guus use the Nintendo switch to talk about a number of design trend topics. Starting with responsive hardware design, they look at modularisation of both HW and SW and how products should transform to fit different scenarios and contexts. Using the smart home as a proxy, they look at the idea that home spaces in the future should adapt and conform to users activities. Flipping to the opposite, designers should think about how the home, or the concept of home, travels with people and outside spaces to create a personal sense of home. People are beginning to make public spaces personal - think of someone sitting at a café, with their computer, books, and phone all on the table. In this trend, devices that travel with us should be able to turn public spaces into personal spaces. How do public spaces enable that type of transformation - areas like libraries, planes, trains, cafes, or parks… and much newer, self driving cars that provide a service.</p>
@@ -130,7 +129,7 @@
 <p>Kodak phone - http://www.theverge.com/2016/10/20/13333632/kodak-phone-ektra-bullitt</p>
 </div>
 <h2>Transcript</h2>
-<div class="prose transcript">
+<div class="prose article reading transcript">
 <p>2016-10-23</p>
 <p>Welcome to the Raft podcast, Let&#x27;s Fix Things, where Hus and myself, Joe Fletcher, explore the world of connected experiences, spanning from connected services, platforms, and devices over industries such as transportation, smart home, logistics, healthcare, and media. Hus and I started this podcast to explore design and strategy topics in more depth coming from the projects we handle in our design consultancy. Now, on to the show. Okay, so do you want to start with the camera or where do we start today? It&#x27;s kind of with the camera, but it&#x27;s different. I want to talk about... Which camera? We have two cameras coming up. The one that was used in a DDoS attack. Is that the one that&#x27;s sitting across from us right now? It might be. You might be like the culprit of the DDoS attack of last Friday. I don&#x27;t know. I actually don&#x27;t know what to say to that because I didn&#x27;t check into what was affected. I mean, what actual cameras were affected, but I have the Nest camera. Yeah, I&#x27;m actually not sure about the details of it, but what happened on Friday basically was a DDoS attack, a denial of service attack, which means lots of computers over the world that are being controlled by a group of hackers or a single hacker are used to request information from a server at such a speed that that server cannot keep up and will basically stop working.</p>
 <p>And the server that they attacked was actually the DNS server or the domain name server from DIN, meaning that all of the services that are dependent on this server to run, like Twitter and Spotify, stopped working. So why is this important for us? Well, normally... Let me help you segue there. Thanks. Yeah. Normally a botnet is used, and in the classical sense, a botnet is just a whole bunch of computers that have a virus on them that allows them to be controlled whenever the hacker or the group wants that. But in this case, the Mirai botnet was used? I don&#x27;t know. But this botnet consists of IoT devices, mainly IP cameras, and as I understood, set-top boxes. so so there&#x27;s i don&#x27;t know what the website is but there&#x27;s that website where you can go and you can see everyone like all the cameras that are unsecured and you can actually watch like usually the public spaces but you sort of get um uh classrooms i mean you can get classrooms and stuff like that so it is a little creepy it&#x27;s that&#x27;s insecam.org i think uh which is a listing of all of the ip cameras um that have their basic password and uh username still set and And this website basically scans the internet for active cameras and logs them there.</p>

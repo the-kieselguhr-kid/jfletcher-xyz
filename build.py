@@ -184,7 +184,6 @@ CSS = """
   .prose p { margin-bottom: 1em; }
   .prose p.li { margin-bottom: 0.39em; padding-left: 1em; text-indent: -1em; }
   .prose h3 { font-size: 16px; font-weight: 600; margin: 1.6em 0 0.6em; }
-  .transcript { font-size: 16px; }
   @media (max-width: 600px) {
     main { padding: 72px 20px 64px; }
     .rows a { flex-direction: column; gap: 4px; }
@@ -486,12 +485,12 @@ def build_episode(show, ep):
     if ep.get("missing") and ep.get("missing_note"):
         parts.append(f'<p class="intro">{esc(ep["missing_note"])}</p>')
     if notes:
-        parts.append(f'<h2>Notes</h2>\n<div class="prose">\n{notes}\n</div>')
+        parts.append(f'<h2>Notes</h2>\n<div class="prose article reading">\n{notes}\n</div>')
     if ep["transcript"]:
         md = ep["transcript"].read_text(encoding="utf-8", errors="replace")
         body = render_markdown(md, ep["title"])
         if body:
-            parts.append(f'<h2>Transcript</h2>\n<div class="prose transcript">\n{body}\n</div>')
+            parts.append(f'<h2>Transcript</h2>\n<div class="prose article reading transcript">\n{body}\n</div>')
     plain = " ".join(html_to_paragraphs(ep["description"]))
     return page(f"{ep['title']} - {show['name']}", plain or show["name"], "\n".join(parts))
 

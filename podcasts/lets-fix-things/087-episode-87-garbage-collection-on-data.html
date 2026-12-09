@@ -106,7 +106,6 @@
   .prose p { margin-bottom: 1em; }
   .prose p.li { margin-bottom: 0.39em; padding-left: 1em; text-indent: -1em; }
   .prose h3 { font-size: 16px; font-weight: 600; margin: 1.6em 0 0.6em; }
-  .transcript { font-size: 16px; }
   @media (max-width: 600px) {
     main { padding: 72px 20px 64px; }
     .rows a { flex-direction: column; gap: 4px; }
@@ -122,11 +121,11 @@
 <h1>Episode 87 - Garbage collection on data</h1>
 <p class="meta">Episode 87 · 20 May 2020 · 15 min</p>
 <h2>Notes</h2>
-<div class="prose">
+<div class="prose article reading">
 <p>Starting off of an article where a person managed to get personal data from an old Tesla car, Guus and Joe discuss the ongoing topic of data privacy, data clean up, and regulation. The discussion moves back and forth between company responsibilities, individual responsibilities, and what designers can do to help both.</p>
 </div>
 <h2>Transcript</h2>
-<div class="prose transcript">
+<div class="prose article reading transcript">
 <p>2020-05-20</p>
 <p>chus good sunny bright morning hey good morning hey so you had we went back and forth on topics and you had one specific one based off an article around tesla and scrap heaps and i think that&#x27;s around data privacy again something we have revisited over and over but do you want to kick us off here yeah of course it&#x27;s always about data privacy because it&#x27;s it&#x27;s you and me that&#x27;s that&#x27;s what you&#x27;re going to get but i think this one&#x27;s interesting it&#x27;s about the life of products after you let go of them. The life of data on those products. Yeah, exactly. It&#x27;s not the product that matters. So in this case, there is a hacker or a security researcher, I hate the term hacker for these guys, that bought old Tesla parts and found out that there was personal data from people still left on those devices. And the cool thing was that these cars had actually all gone back through a Tesla dealer and been resold through that dealer. So they were actually appropriately wiped or at least as far as they they should be and it turned out that this this man found things like phone calls the call logs calendar entries spotify and wi-fi passwords stored in plain text locations for people&#x27;s homes work and places that they drove to this this is this is really big you just you resell your car but you&#x27;re not thinking about the fact that you&#x27;re leaving a data trail out in the open after that for the next person to find.</p>
 <p>Do you think this, I mean, this obviously happens a lot more than we realize. Well, yeah, for sure. I actually had... It can&#x27;t just be Tesla. No, I had something funny happen that I gave an old Chromecast USB stick to a colleague because I wasn&#x27;t using it anymore. And I didn&#x27;t think about the fact that that was a device with data on it. So he plugs it into his TV. and whenever it went to screensaver mode, it turns out that he was watching photos of my wife and I on his TV. And that was very weird because all of a sudden my private life was being displayed on his TV. Of course, this isn&#x27;t really a data leak. It has nothing to do with security. It&#x27;s just the fact that we don&#x27;t think about what we&#x27;re giving away and what kind of effect that can have. And so just in terms of that, there&#x27;s been a whole slew of these articles lately, specifically around the coronavirus situation because there&#x27;s more around data privacy and tracking. And so I&#x27;m just curious, are you seeing, because personally I&#x27;m not really, but are you see different trends coming up in how companies are handling data? Because it seems right now that it&#x27;s just still pretty much run of the mill. I think if we can dive in specifically to like the COVID-19 contact tracing stuff just for a little bit.</p>
