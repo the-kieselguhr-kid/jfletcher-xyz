@@ -81,6 +81,62 @@ ICON_SPOTIFY = _icon([
     "M18.2 32.6c4-1.3 8.4-1.2 12.2.4",
 ], width=2.1)
 
+# Larger hand-drawn illustrations, one per Conversations post - same wobbly
+# line style as the icons, on a 96 grid with more line work and detail.
+def _illo(paths, width=2.1):
+    return (f'<svg viewBox="0 0 96 96" fill="none" stroke="#17191A" stroke-width="{width}" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            + "".join(f'<path d="{p}"/>' for p in paths) + "</svg>")
+
+# Bent-plywood chair, for "This is what great design should be" (the Eames post)
+ILLO_CHAIR = _illo([
+    "M33 13c13-4.5 24 1.5 25.2 13.5.8 8-3.8 14.8-11 19.5",
+    "M36 20c8.5-2.6 15.5.8 16.3 8.8.5 5.2-2.2 9.8-7.3 13.2",
+    "M25 57c11-6.5 30-7 40.5-1.8 4 2 4.2 6 .5 8.2C54 71 35.5 70.5 27 64c-3-2.3-4-5-2-7z",
+    "M57 69.5c2 4.8 4 9.7 5.8 14.7",
+    "M34 70.5c-1.8 4.6-3.4 9.2-4.8 13.9",
+    "M31 78.5c9.5-1.8 19-1.9 28.5-.4",
+    "M16 87.5c21-1.6 42-1.7 63-.3",
+])
+# Lever citrus press, for "Juice, and what design actually is"
+ILLO_JUICER = _illo([
+    "M31 74c-.8-16-.6-32 .8-47.5",
+    "M31.5 27c8-8.5 22-9.5 30-2.5-7.5 4.5-22 5.3-30 2.5z",
+    "M58 22.5c8.5-6 17-9.8 26-11.3",
+    "M84.5 8.5c2.8-.3 4.8 1.4 4.9 4 .1 2.8-1.9 4.7-4.6 4.8-2.8.1-4.8-1.7-4.9-4.3-.1-2.7 1.8-4.4 4.6-4.5z",
+    "M39 45c0-4.5 3.8-7.5 9-7.5s9 3 9 7.5c-5.5 1.8-12 1.8-18 0z",
+    "M48 38.2c-.2 2-.2 4 0 6",
+    "M42.5 39.5c1.2 1.6 2 3.2 2.4 5",
+    "M53.5 39.5c-1.2 1.6-2 3.2-2.4 5",
+    "M40 58.5h16l-1.8 13.5c-4 .7-8.4.7-12.4 0L40 58.5z",
+    "M47.8 49.5c.3 1.8.3 3.6 0 5.4",
+    "M22 81.5c17.5-1.5 35-1.6 52-.3",
+    "M28 74.5c13.5-1.2 27-1.3 40.5-.3",
+])
+# Pendant charm, for "Convenience is greater than anything" (the Muse Charm post)
+ILLO_CHARM = _illo([
+    "M37 4.5c3.5 7.5 6.3 14.3 8.4 21",
+    "M59 4.5c-3.5 7.5-6.3 14.3-8.4 21",
+    "M48 25.5c3-.1 5 1.8 5.1 4.7.1 3-2 5-4.9 5-3 .1-5-1.9-5.1-4.8-.1-2.9 1.9-4.8 4.9-4.9z",
+    "M48 35.5c12-.3 21.5 8.8 21.8 21 .3 12.3-9.2 22-21.3 22.2-12.2.2-21.8-9-22-21.2-.2-12.2 9.3-21.7 21.5-22z",
+    "M48 43.5c8-.2 14.3 5.8 14.5 13.8.2 8.1-6.1 14.6-14 14.7-8 .2-14.4-6-14.5-13.9-.2-8 6-14.4 14-14.6z",
+    "M48 54.2c2.2-.1 3.6 1.3 3.7 3.4 0 2.2-1.4 3.7-3.6 3.7-2.2.1-3.7-1.4-3.7-3.5-.1-2.1 1.4-3.5 3.6-3.6z",
+    "M79 42.5c2-1.8 4-3.4 6.2-4.8",
+    "M81.5 57.5c2.6-.2 5.2-.2 7.8 0",
+    "M79 72.5c2 1.8 4 3.4 6.2 4.8",
+])
+# One-way and two-way doors, for "Three questions before you automate"
+ILLO_DOORS = _illo([
+    "M10 85.5V22c0-3 1.8-4.8 4.8-4.9h21.5c3 0 4.8 1.8 4.9 4.9v63.4",
+    "M16.5 79.5V27c0-2 .8-3 2.8-3.1h12.5c2 0 2.9 1 2.9 3v52.5",
+    "M25.5 44.5c2.4-.1 4 1.5 4.1 3.8 0 2-.9 3.4-2.4 4.1l1.2 6.8h-5.6l1.1-6.7c-1.5-.7-2.4-2.1-2.4-4 0-2.4 1.6-3.9 4-4z",
+    "M13 64.5c8.3-.6 16.7-.6 25 0",
+    "M59.5 85.5V22c0-3 1.8-4.8 4.8-4.9h16.5c3 0 4.8 1.8 4.9 4.9v63.4",
+    "M65.5 24.5c4.5 1.8 8.8 3.4 13 4.8v50.5c-4.3-.8-8.6-1.4-13-1.8V24.5z",
+    "M74.5 52.5c1.6-.1 2.7 1 2.7 2.5.1 1.6-1 2.7-2.6 2.8-1.6 0-2.7-1.1-2.7-2.6 0-1.6 1-2.6 2.6-2.7z",
+    "M6 88.5c28-1.7 56-1.8 84-.3",
+])
+
 INTRO = "Conversations on design, technology, and the people caught in between."
 
 # --------------------------------------------------------------------------
@@ -133,6 +189,8 @@ CSS = """
   .musings img { display: block; width: 100%; height: auto; margin-bottom: 32px; }
   .musings img:last-child { margin-bottom: 0; }
   .mpost { border-top: 1px solid #D8D5CE; padding-top: 44px; margin-top: 56px; }
+  .mpost-art { text-align: center; margin: 4px 0 30px; }
+  .mpost-art svg { width: 132px; height: auto; }
   .mpost-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 22px; }
   .mpost-title { font-size: 24px; font-weight: 600; text-transform: none; letter-spacing: -0.01em; color: #17191A; margin: 0; line-height: 1.25; }
   .orig { display: inline-flex; align-items: center; gap: 7px; color: #9C4A1A; font-size: 14px; white-space: nowrap; }
@@ -722,13 +780,13 @@ def _musing_posts():
     )
     return [
         {"title": "This is what great design should be", "img": "musings-dynamic-interfaces.jpg",
-         "alt": "Dynamic interfaces - chat with Haaris Mohammed", "body": dynamic},
+         "alt": "Dynamic interfaces - chat with Haaris Mohammed", "body": dynamic, "art": ILLO_CHAIR},
         {"title": "Juice, and what design actually is", "img": "musings-juice.jpg",
-         "alt": "Juice - AI rant", "body": juice},
+         "alt": "Juice - AI rant", "body": juice, "art": ILLO_JUICER},
         {"title": "Convenience is greater than anything", "img": "musings-muse.jpg",
-         "alt": "Muse charm rant", "body": muse_post},
+         "alt": "Muse charm rant", "body": muse_post, "art": ILLO_CHARM},
         {"title": "Three questions before you automate", "img": "musings-clarity-matrix.jpg",
-         "alt": "Clarity matrix for automation", "body": clarity},
+         "alt": "Clarity matrix for automation", "body": clarity, "art": ILLO_DOORS},
     ]
 
 
@@ -737,6 +795,7 @@ def build_musings():
     for p in _musing_posts():
         posts.append(f"""
 <article class="mpost">
+<div class="mpost-art">{p["art"]}</div>
 <div class="mpost-head"><h2 class="mpost-title">{esc(p["title"])}</h2><a class="orig" href="../images/{p["img"]}" target="_blank" rel="noopener">{ICON_IMAGE}See original conversation</a></div>
 <div class="article reading">{p["body"]}</div>
 </article>""")
