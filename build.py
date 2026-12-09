@@ -123,7 +123,6 @@ CSS = """
   h2 { margin: 64px 0 20px; }
   .label { display: inline-block; margin-bottom: 16px; }
   .label a { color: #7A7A76; }
-  .logo { display: block; height: 72px; width: auto; margin-bottom: 24px; }
   .intro { margin-top: 20px; color: #6E6E6A; max-width: 600px; }
   .meta { margin-top: 16px; color: #6E6E6A; font-size: 14px; }
   audio { display: block; margin: 0 0 48px; }
@@ -557,7 +556,6 @@ def build_home(shows, arts):
 <li class="showrow"><span class="main"><a class="title showlink" href="musings/index.html">Capturing interesting conversations had over Teams at Publicis Sapient</a></span></li>
 </ul>"""
     body = f"""
-<img class="logo" src="images/kieselguhr-logo.png" alt="Kieselguhr logo - a tiny tank-tracked car base loaded with dynamite">
 <h1>Joe.</h1>
 <p class="intro">{esc(INTRO)}</p>
 <h2 class="sec">{ICON_MIC}Podcasts</h2>
