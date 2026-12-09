@@ -153,6 +153,7 @@ CSS = """
     font-variant-numeric: tabular-nums; white-space: nowrap;
   }
   .article p { margin-bottom: 1em; }
+  .reading { font-size: 15px; }
   .article a { color: #9C4A1A; text-decoration: none; }
   .article a:hover { color: #7C2D0E; text-decoration: none; }
   .article ul, .article ol { margin: 0 0 1em 1.25em; }
@@ -737,7 +738,7 @@ def build_musings():
         posts.append(f"""
 <article class="mpost">
 <div class="mpost-head"><h2 class="mpost-title">{esc(p["title"])}</h2><a class="orig" href="../images/{p["img"]}" target="_blank" rel="noopener">{ICON_IMAGE}See original conversation</a></div>
-<div class="article">{p["body"]}</div>
+<div class="article reading">{p["body"]}</div>
 </article>""")
     body = """
 <span class="label"><a href="../index.html">Home</a></span>
@@ -804,7 +805,7 @@ def build_article_page(a, arts, is_hub=False):
     meta = article_meta(a)
     if meta:
         parts.append(f'<p class="meta">{esc(meta)}</p>')
-    parts.append(f'<div class="prose article">\n{body_html}\n</div>')
+    parts.append(f'<div class="prose article reading">\n{body_html}\n</div>')
     if a.get("medium_url"):
         parts.append(f'<p class="source">Originally published on <a href="{esc(a["medium_url"])}">Medium</a>.</p>')
     desc = truncate(re.sub(r"<[^>]+>", " ", a["body_html"]), 160)
