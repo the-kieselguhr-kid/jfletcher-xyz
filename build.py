@@ -562,6 +562,7 @@ def build_musings():
 <img src="../images/musings-juice.jpg" alt="Juice - AI rant">
 <img src="../images/musings-muse.jpg" alt="Muse charm rant">
 <img src="../images/musings-clarity-matrix.jpg" alt="Clarity matrix for automation">
+<img src="../images/musings-dynamic-interfaces.jpg" alt="Dynamic interfaces - chat with Haaris Mohammed">
 </div>"""
     return page("Musings - jfletcher.xyz", "Capturing thoughts from Sapient.", body)
 
