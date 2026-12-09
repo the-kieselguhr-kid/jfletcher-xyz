@@ -553,7 +553,7 @@ def build_home(shows, arts):
     musings = f"""
 <h2 class="sec">{ICON_THOUGHT}Conversations from Sapient</h2>
 <ul class="rows" style="margin-top:0">
-<li class="showrow"><span class="main"><a class="title showlink" href="musings/index.html">Capturing interesting conversations had over Teams at Publicis Sapient</a></span></li>
+<li class="showrow"><span class="main"><a class="title showlink" href="musings/index.html">Capturing interesting chats had over Teams</a></span></li>
 </ul>"""
     body = f"""
 <h1>Joe.</h1>
@@ -744,8 +744,8 @@ def build_musings():
     body = """
 <span class="label"><a href="../index.html">Home</a></span>
 <h1>Conversations from Sapient</h1>
-<p class="intro">Capturing interesting conversations had over Teams at Publicis Sapient.</p>""" + "".join(posts)
-    return page("Conversations from Sapient - jfletcher.xyz", "Capturing interesting conversations had over Teams at Publicis Sapient.", body)
+<p class="intro">Capturing interesting chats had over Teams.</p>""" + "".join(posts)
+    return page("Conversations from Sapient - jfletcher.xyz", "Capturing interesting chats had over Teams.", body)
 
 
 def load_writings():
