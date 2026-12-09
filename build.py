@@ -726,9 +726,9 @@ def _musing_posts():
         {"title": "This is what great design should be", "img": "musings-dynamic-interfaces.jpg",
          "alt": "Dynamic interfaces - chat with Haaris Mohammed", "body": dynamic, "art": "musings-art-chair.webp"},
         {"title": "Juice, and what design actually is", "img": "musings-juice.jpg",
-         "alt": "Juice - AI rant", "body": juice, "art": "musings-art-juicer.webp"},
+         "alt": "Juice - AI rant", "body": juice, "art": "musings-art-juicer.webp", "w": 180},
         {"title": "Convenience is greater than anything", "img": "musings-muse.jpg",
-         "alt": "Muse charm rant", "body": muse_post, "art": "musings-art-charm.webp"},
+         "alt": "Muse charm rant", "body": muse_post, "art": "musings-art-charm.webp", "w": 205},
         {"title": "Three questions before you automate", "img": "musings-clarity-matrix.jpg",
          "alt": "Clarity matrix for automation", "body": clarity, "art": "musings-art-doors.webp"},
     ]
@@ -739,7 +739,7 @@ def build_musings():
     for p in _musing_posts():
         posts.append(f"""
 <article class="mpost">
-<div class="mpost-art"><img src="../images/{p["art"]}" alt=""></div>
+<div class="mpost-art"><img src="../images/{p["art"]}" alt="" style="width:{p.get("w", 165)}px"></div>
 <div class="mpost-head"><h2 class="mpost-title">{esc(p["title"])}</h2><a class="orig" href="../images/{p["img"]}" target="_blank" rel="noopener">{ICON_IMAGE}See original conversation</a></div>
 <div class="article reading">{p["body"]}</div>
 </article>""")
