@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verizon onboarding demo</title>
+<link rel="preload" href="assets/dino-cheer.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-noop>Skip to content</a>
+
+<header class="gh">
+  <div class="wrap gh__in">
+    <a href="#" class="logo" aria-label="Verizon home"><span>verizon</span><img src="assets/vz-check.svg" alt="" width="21" height="26"></a>
+    <nav class="gh__nav" id="gh-nav" aria-label="Primary">
+      <a href="#">Mobile</a><a href="#">Home Internet</a><a href="#">Deals</a><a href="#">Support</a>
+    </nav>
+    <div class="gh__icons">
+      <a href="#" aria-label="Search"><img src="assets/i-search.svg" alt="" width="24" height="24"></a>
+      <a href="#" aria-label="Cart"><img src="assets/i-bag.svg" alt="" width="24" height="24"></a>
+      <a href="#" aria-label="Account"><img src="assets/i-user.svg" alt="" width="24" height="24"></a>
+      <button class="gh__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="gh-nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 01A / 01B  Thanks for your order ============ -->
+<section class="screen" data-screen="thanks" hidden>
+  <div class="wrap">
+    <div class="hero01">
+      <div class="hero01__text">
+        <span class="chip"><span class="chip__ic" aria-hidden="true"></span>Order confirmed</span>
+        <h1 class="h-xl">Thanks for your order.</h1>
+        <p class="lead">We've sent a confirmation to <span data-bind="email">vza.shopper1.2026@gmail.com</span>.</p>
+        <a href="#" class="link">Save receipt</a>
+      </div>
+      <div class="hero01__dino">
+        <div class="dino-jump"><span class="dino-jump__shadow" aria-hidden="true"></span><img class="dino-jump__dino" src="assets/dino-cheer.webp" alt="Verizon dino mascot jumping" width="196" height="244"></div>
+      </div>
+    </div>
+
+    <div class="order card-grey">
+      <h2 class="h-s">Order details</h2>
+      <div class="order__grid">
+        <div class="order__device">
+          <img src="assets/iphone14.webp" alt="Apple iPhone 14 in Midnight" width="56" height="97">
+          <div>
+            <p class="meta">The phone you've brought with you</p>
+            <p class="b">Apple iPhone 14 128GB Midnight</p>
+            <p>New line 572-997-XXXX</p>
+          </div>
+        </div>
+        <dl class="order__facts">
+          <div><dt>Confirmation number</dt><dd>997574385620942</dd></div>
+          <div><dt>Order number</dt><dd>920468266</dd></div>
+          <div class="span2"><dt>Confirmation email</dt><dd data-bind="email">vza.shopper1.2026@gmail.com</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="fine"><b>Need to make a change?</b> Eligible orders may be edited or cancelled within 30 mins. Manage your services anytime at <a href="#" class="ulink">My Verizon</a>.</p>
+
+    <div class="band"><h2>Here's what happens next.</h2></div>
+
+    <!-- A: vertical metro stepper -->
+    <ol class="metro v-a">
+      <li class="metro__item is-done">
+        <span class="dot" aria-label="Done"></span>
+        <div class="metro__body">
+          <h3 class="h-m">Order placed</h3>
+          <p class="muted">Today · Order 920468266</p>
+        </div>
+      </li>
+      <li class="metro__item is-now">
+        <span class="dot">1</span>
+        <div class="metro__body">
+          <p class="eyebrow red">Step 1 · Now</p>
+          <h3 class="h-l">Set up your account to get started with the <span class="red">My Verizon app</span>.</h3>
+          <p>You'll create a user name and password - it'll take less than 60 seconds.</p>
+          <a href="#/register" class="btn btn--black">Set up my account</a>
+        </div>
+      </li>
+      <li class="metro__item is-next">
+        <span class="dot">2</span>
+        <div class="metro__body">
+          <p class="eyebrow">Step 2</p>
+          <h3 class="h-l">Download the app.</h3>
+          <p>Scan the QR code with your phone's camera, or we'll text you the link.</p>
+          <div class="qrbox">
+            <div class="qrbox__qr"><img src="assets/qr.svg" alt="QR code to download the My Verizon app" width="112" height="112"></div>
+            <div class="qrbox__form">
+              <label class="lbl" for="tm1">Text me the link</label>
+              <div class="row">
+                <input id="tm1" class="input" data-store="textme" value="572-997-XXXX" inputmode="tel">
+                <button class="btn btn--outline js-text" type="button">Text me the link</button>
+              </div>
+              <a href="#" class="link">Download the app directly</a>
+            </div>
+          </div>
+          <a href="#" class="appstore"><span class="appstore__ic" aria-hidden="true"></span><span><small>Download the</small>My Verizon app</span></a>
+        </div>
+      </li>
+      <li class="metro__item is-next">
+        <span class="dot">3</span>
+        <div class="metro__body">
+          <p class="eyebrow">Step 3</p>
+          <h3 class="h-l">Activate your line.</h3>
+          <p>Once you've downloaded the Verizon application, open it and have your previous carrier's account number and PIN ready to activate your number on Verizon.</p>
+        </div>
+      </li>
+    </ol>
+
+    <!-- B: horizontal step cards -->
+    <div class="v-b">
+      <div class="placed"><span class="dot dot--done"></span><h3 class="h-m">Order placed</h3></div>
+      <div class="steps">
+        <article class="step is-now">
+          <div class="step__img step__img--white"><img src="assets/step1.webp" alt="Verizon dino ready to help" loading="lazy"></div>
+          <div class="step__body">
+            <p class="eyebrow red"><span class="num num--red">1</span>Step 1 · Now</p>
+            <h3 class="h-ml">Set up your account to get started with the <span class="red">My Verizon app</span>.</h3>
+            <p>You'll create a user name and password - it'll take less than 60 seconds.</p>
+            <a href="#/register" class="btn btn--black btn--sm">Set up my account</a>
+          </div>
+        </article>
+        <article class="step is-next">
+          <div class="step__img"><img src="assets/step2.webp" alt="Phone with Verizon app download and QR code" loading="lazy"></div>
+          <div class="step__body">
+            <p class="eyebrow"><span class="num">2</span>Step 2</p>
+            <h3 class="h-ml">Download the app.</h3>
+            <p>Scan the QR code with your phone's camera, or we'll text you the link.</p>
+            <div class="qrbox qrbox--stack">
+              <div class="qrbox__qr"><img src="assets/qr.svg" alt="QR code to download the My Verizon app" width="88" height="88"></div>
+              <div class="qrbox__form">
+                <label class="lbl" for="tm2">Text me the link</label>
+                <input id="tm2" class="input" data-store="textme" value="572-997-XXXX" inputmode="tel">
+                <button class="btn btn--outline btn--sm js-text" type="button">Text me the link</button>
+                <a href="#" class="link">Download the app directly</a>
+              </div>
+            </div>
+            <a href="#" class="appstore"><span class="appstore__ic" aria-hidden="true"></span><span><small>Download the</small>My Verizon app</span></a>
+          </div>
+        </article>
+        <article class="step is-next">
+          <div class="step__img step__img--burst"><img src="assets/step3-bg.webp" alt="" loading="lazy"><img class="step__phone" src="assets/step3-phone.webp" alt="My Verizon app on a phone" loading="lazy"></div>
+          <div class="step__body">
+            <p class="eyebrow"><span class="num">3</span>Step 3</p>
+            <h3 class="h-ml">Activate your line.</h3>
+            <p>Once you've downloaded the Verizon application, open it and have your previous carrier's account number and PIN ready to activate your number on Verizon.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="firstweek">
+      <h2 class="h-xl2">Your First Week</h2>
+      <p>Within your first week of using the app, you'll want to check out the following.</p>
+      <div class="firstweek__grid">
+        <div class="fw-card">
+          <span class="ic-circle"><img src="assets/i-autopay.svg" alt="" width="20" height="20"></span>
+          <div><h3 class="h-m">Turn on Auto Pay</h3><p>Enroll into Auto Pay to keep your discounts. You'll need a bank account and paper-free billing.</p><a href="#" class="link">Set up Auto Pay</a></div>
+        </div>
+        <div class="fw-card">
+          <span class="ic-circle"><img src="assets/i-bill.svg" alt="" width="20" height="20"></span>
+          <div><h3 class="h-m">Your first bill</h3><p>See an overview of your first bill. It may be higher than your order total because of taxes, fees and part-month charges - we'll walk you through it so there are no surprises.</p><a href="#" class="link">Preview my first bill</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="v-a"><div data-slot="promos"></div></div>
+
+    <div class="legal">
+      <h3>Heads up</h3>
+      <p class="legal__lead">Your first Verizon Wireless bill may be higher than the above total. In addition to taxes, fees, and other one-time charges, there may be a pro-rated monthly charge covering the time between when your service was activated and your regular monthly billing cycle date.</p>
+      <p>We use your service address for each wireless service line to determine how we bill taxes, other governmental charges, and Verizon surcharges (which are Verizon's charges, not taxes). As of October 1, 2026, for service other than Verizon Home Internet (Wireless) (which are not subject to these charges) or Verizon One plan or Simplicity plan added to a Verizon One plan which includes these charges, these charges can add between 16% and 58% to your standard monthly access and other charges, and may include a Federal Universal Service Charge (42% of the interstate and international telecom charges; varies quarterly based on FCC rate), Regulatory Charge ($0.21 per voice line (Increases to $0.26 effective Nov 1, 2026), $0.02 per data-only line) and Administrative and Telco Recovery Charge ($3.78 per voice line (Increases to $4.69 effective Nov 15, 2026), $3.97 per data-only line). Taxes, other governmental charges, tariffs, and Verizon surcharges are subject to change. For more details on these charges, call 1-888-684-1888.</p>
+      <p><b>Default E911 Service Address.</b> Upon activation of service, if we do not have a designated E911 address for Wi-Fi Calling on file for you, your Service Address will be set as the address we provide to emergency services when calling 911 over Wi-Fi. Unless you have provided us with a separate Service Address, your Billing Address will be used as your default Service Address for E911 delivery and routing purposes. You can update your E911 address and your Service Address at Verizon.com. Unless you specify otherwise, we will continue to use your Service Address as your default E911 address.</p>
+    </div>
+  </div>
+  <div class="abtoggle" role="group" aria-label="Design variant">
+    <a href="#/thanks" data-v="a">A</a><a href="#/thanks-b" data-v="b">B</a>
+  </div>
+</section>
+
+<!-- ============ 02 Register (+ 03 Terms modal) ============ -->
+<section class="screen" data-screen="register" hidden>
+  <div class="wrap split split--reg">
+    <form class="reg" data-go="#/terms" autocomplete="off">
+      <p class="stepof">Step 1 of 3</p>
+      <h1 class="h-xxl">Let's make your <span class="red">account.</span></h1>
+      <p class="body-l">Your account gives you access to the <b>My Verizon app</b>, where you can manage your subscription. Pay your bills, and see additional services such as VPN, home security, and other services Verizon offers as part of your <b>My Verizon account</b>.</p>
+      <p class="sub">Create a password - it'll take less than 60 seconds. We've already filled in your email.</p>
+      <div class="field">
+        <label class="lbl" for="uid">Your user ID</label>
+        <div class="input-wrap input-wrap--filled">
+          <input id="uid" class="input input--filled" data-store="email" value="vza.shopper1.2026@gmail.com" type="email">
+          <img src="assets/i-verified.svg" alt="" width="20" height="20">
+        </div>
+        <div class="hint"><span>We used the email from your order.</span><a href="#" class="link link--s">Use a different email</a></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="pw">Create a password</label>
+        <div class="input-wrap">
+          <input id="pw" class="input input--strong" data-store="password" type="password" value="Verizon2026">
+          <button type="button" class="showpw link">Show</button>
+        </div>
+        <ul class="rules">
+          <li class="ok"><img src="assets/i-verified.svg" alt="" width="20" height="20">8 or more characters</li>
+          <li class="ok"><img src="assets/i-verified.svg" alt="" width="20" height="20">At least one number</li>
+          <li><img src="assets/i-pending.svg" alt="" width="20" height="20">At least one capital letter</li>
+        </ul>
+      </div>
+      <button class="btn btn--black" type="submit">Create my account</button>
+      <p class="fine fine--reg">By selecting Create my account, you agree to the My Verizon <a href="#" class="ulink">Terms &amp; Conditions</a> and <a href="#" class="ulink">Privacy Policy</a>. California residents can also review our <a href="#" class="ulink">California Privacy Notice</a>.</p>
+    </form>
+    <div class="split__art"><img src="assets/dino-watching.webp" alt="Verizon dino watching the form" width="320" height="427"></div>
+  </div>
+
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+    <div class="modal__card">
+      <img src="assets/dino-happy.webp" alt="Happy Verizon dino" class="modal__dino" width="200" height="267">
+      <p class="green b s">Step 1 of 3 complete</p>
+      <h2 id="terms-title" class="h-xl3">You're <span class="red">in,</span> <span data-bind="first">Chris</span>.</h2>
+      <p class="sub">Your My Verizon account is ready. Next up: get the app.</p>
+      <div class="tc"><img src="assets/i-verified.svg" alt="" width="20" height="20"><b>Terms and Conditions</b><a href="#" class="link">View</a></div>
+      <a href="#/app" class="btn btn--black">Continue to downloading the app</a>
+      <p class="fine c">You'll get the full Account Owner experience after you activate your line.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 Get the app ============ -->
+<section class="screen" data-screen="app" hidden>
+  <div class="beige">
+    <div class="wrap split split--app">
+      <div>
+        <p class="stepof">Step 2 of 3</p>
+        <h1 class="h-xxl2">Get the app, <span class="red">activate your line</span> now in the app.</h1>
+        <p class="sub">Your account is set up. The My Verizon app is where you'll activate your line on the phone you've brought with you.</p>
+        <p class="b body-l">Activate Now and we'll give you 500 loyalty points to get you started.</p>
+        <div class="scan">
+          <div class="scan__qr"><img src="assets/qr.svg" alt="QR code to download the My Verizon app" width="112" height="112"></div>
+          <div class="scan__body">
+            <h2 class="h-m2">Scan with your phone's camera</h2>
+            <p class="muted">It opens the My Verizon app in the App Store or Google Play.</p>
+            <div class="or"><span>or</span></div>
+            <div class="row">
+              <input class="input" data-store="textme" value="572-997-XXXX" aria-label="Mobile number" inputmode="tel">
+              <button class="btn btn--outline js-text" type="button">Text me the link</button>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="appstore"><span class="appstore__ic" aria-hidden="true"></span><span><small>Download the</small>My Verizon app</span></a>
+        <a href="#" class="link dl-direct">Download the app directly</a>
+        <a href="#/activate" class="btn btn--black">Or activate now on web</a>
+      </div>
+      <div class="art04">
+        <span class="disc"></span>
+        <div class="phone phone--tilt-r"><img src="assets/app-screen.webp" alt="My Verizon app home screen for Chris" loading="lazy"></div>
+        <img class="art04__dino" src="assets/dino-point-up.webp" alt="Verizon dino pointing at the app" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <div class="wrap coming">
+    <h2 class="h-l2">Coming in your first 30 days</h2>
+    <div class="coming__grid">
+      <div class="ghost-card"><p class="eyebrow">Step 3</p><h3 class="h-m2">Activate your line.</h3><p>Once you've downloaded the Verizon application, open it and have your previous carrier's account number and PIN ready to activate your number on Verizon.</p></div>
+      <div class="ghost-card"><p class="eyebrow">Your first week</p><h3 class="h-m2">Auto Pay and your first bill</h3><p>Turn on Auto Pay with a bank account and paper-free billing to keep your discount. Then preview your first bill.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 Activate on web ============ -->
+<section class="screen" data-screen="activate" hidden>
+  <div class="wrap pad-top">
+    <p class="success"><img src="assets/i-verified.svg" alt="" width="24" height="24">You've created your Verizon account.</p>
+    <p class="stepof">Step 3 of 3</p>
+    <h1 class="h-xxl2">Okay <span data-bind="first">Chris</span>.<br>Now let's get your line <span class="red">activated.</span></h1>
+    <p class="sub">This will need your old carrier's account number and PIN.</p>
+    <div class="act">
+      <div class="act__art"><div class="phone phone--tilt-l"><img src="assets/app-screen.webp" alt="My Verizon app on Chris's phone" loading="lazy"></div></div>
+      <form class="act__form" data-go="#/activating" autocomplete="off">
+        <h2 class="h-m3">Finish bringing your number to Verizon.</h2>
+        <p class="meta">Number moving to Verizon</p>
+        <p class="bignum">572-997-XXXX</p>
+        <label class="lbl" for="acct">Previous carrier account number</label>
+        <input id="acct" class="input input--white" data-store="acct" placeholder="Enter account number">
+        <div class="lblrow"><label class="lbl" for="pin">Account PIN</label><a href="#" class="link link--s">Help me find this information</a></div>
+        <input id="pin" class="input input--white" data-store="pin" placeholder="Enter PIN" inputmode="numeric">
+        <button class="btn btn--black" type="submit">Start activation now</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 Line activating ============ -->
+<section class="screen" data-screen="activating" hidden>
+  <div class="wrap center pad-top">
+    <div class="art06">
+      <span class="disc"></span>
+      <div class="phone phone--tilt-r2"><img src="assets/app-screen.webp" alt="My Verizon app on Chris's phone" loading="lazy"></div>
+      <span class="pill-tag">Activating</span>
+      <div class="dino-jump art06__dino"><span class="dino-jump__shadow" aria-hidden="true"></span><img class="dino-jump__dino" src="assets/dino-cheer.webp" alt="Verizon dino jumping for joy" width="199" height="248"></div>
+    </div>
+    <p class="stepof">Step 3 of 3</p>
+    <h1 class="h-hero">Your line is <span class="red">activating.</span></h1>
+    <p class="sub sub--c">We're bringing 572-997-XXXX over to Verizon on the phone you've brought with you. Keep it switched on and nearby.</p>
+    <p class="muted c small-w">Activating your line can take up to 30 minutes. We'll send you an email and a notification in the app when it's complete</p>
+    <a href="#/home" class="btn btn--black">Go to my account</a>
+    <p class="autonote" aria-live="polite">Taking you to your account in <span class="js-count">4</span>s…</p>
+  </div>
+</section>
+
+<!-- ============ 07 Account home ============ -->
+<section class="screen" data-screen="home" hidden>
+  <div class="wrap pad-top">
+    <h1 class="h-xxl3">Welcome back, <span class="red"><span data-bind="first">Chris</span>.</span></h1>
+    <p class="sub">We're excited to have you with us.</p>
+    <div class="pills">
+      <a href="#" class="pill">Take action <span class="badge">1</span></a><a href="#" class="pill">Profile &amp; settings</a><a href="#" class="pill">My offers</a><a href="#" class="pill">Bill overview</a><a href="#" class="pill">Orders</a><a href="#" class="pill">Service Central</a><a href="#" class="pill">Network status</a>
+    </div>
+
+    <div class="activated-msg" hidden>
+      <img src="assets/i-verified.svg" alt="" width="24" height="24"><p><b>Activation started for 572-997-XXXX.</b> We'll let you know when your line is ready.</p>
+    </div>
+
+    <h2 class="h-l3">Activate your line now</h2>
+    <div class="act7">
+      <form class="act7__form" data-go="#/activating" autocomplete="off">
+        <p class="meta">Number you are activating</p>
+        <p class="bignum">572-997-XXXX</p>
+        <div class="act7__fields">
+          <div><label class="lbl" for="acct7">Previous carrier account number</label><input id="acct7" class="input input--white" data-store="acct" placeholder="Enter account number"></div>
+          <div><div class="lblrow"><label class="lbl" for="pin7">Account PIN</label><a href="#" class="link link--s">Help me find this information</a></div><input id="pin7" class="input input--white" data-store="pin" placeholder="Enter PIN"></div>
+        </div>
+        <button class="btn btn--black" type="submit">Start activation now</button>
+      </form>
+      <div class="act7__art"><p class="bubble">Almost there, <span data-bind="first">Chris</span>! Just two details to go.</p><img src="assets/dino-nudge.webp" alt="Verizon dino cheering" loading="lazy"></div>
+    </div>
+
+    <div class="bal-sav">
+      <div>
+        <h2 class="h-l3">Balance</h2>
+        <div class="bal">
+          <h3 class="h-m3s">Your first bill will be ready soon.</h3>
+          <p>Many customers often have questions on their first bill. We can answer those now so you don't need to call support later.</p>
+          <a href="#" class="btn btn--black">See Bill Explanation</a>
+        </div>
+      </div>
+      <div>
+        <h2 class="h-l3">Savings &amp; benefits</h2>
+        <div class="sav">
+          <a href="#" class="sav__card sav--green"><img src="assets/save-1.webp" alt="" loading="lazy"><div><h3>Recent savings</h3><p>Find out how much you saved on your latest bill.</p></div></a>
+          <a href="#" class="sav__card sav--grey"><img src="assets/save-2.webp" alt="" loading="lazy"><div><h3>Verizon Loyalty</h3><p>Epic experiences, daily drops and cash back. All in the My Verizon app.</p></div></a>
+          <a href="#" class="sav__card sav--red"><img src="assets/save-3.webp" alt="" loading="lazy"><div><h3>Get 3% back in Verizon Dollars</h3><p>Redeem for loyalty program points and partner offers, or use for Verizon purchases.</p></div></a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h-l3">Devices</h2>
+    <div class="devices">
+      <ul class="devlinks">
+        <li><a href="#">Add a line<span>→</span></a></li><li><a href="#">Shop phones<span>→</span></a></li><li><a href="#">Shop tablets<span>→</span></a></li><li><a href="#">Shop watches<span>→</span></a></li>
+      </ul>
+      <div class="devpanel">
+        <div class="dev">
+          <div class="phone phone--xs"><img src="assets/app-screen.webp" alt="" loading="lazy"></div>
+          <div>
+            <h3 class="h-m4">Christopher Wilson</h3>
+            <p>Apple iPhone 14, Midnight, 128 GB</p>
+            <p class="b s">Upgrade ready · <a href="#" class="link">Upgrade device</a></p>
+            <p class="muted s">First number &nbsp;572-997-XXXX</p>
+            <a href="#" class="btn btn--outline">Manage device</a>
+          </div>
+        </div>
+        <div class="upg">
+          <span class="tag-red">Upgrade ready</span>
+          <p class="b">Your device is paid off. If you're ready for a new phone, trade it in for an iPhone 18 Pro.</p>
+          <a href="#" class="link">Upgrade now</a>
+        </div>
+        <div class="usage-h"><div><h3 class="h-m3s">Usage</h3><p class="muted s">29 days left in your bill cycle from Nov 02 - Dec 01</p></div><a href="#" class="link">Review usage</a></div>
+        <div class="usage">
+          <div class="u"><p class="b s">Data</p><p class="u__v"><span class="red">0.00 GB</span> / Unlimited</p></div>
+          <div class="u"><p class="b s">Hotspot</p><p class="u__v"><span class="red">0 GB</span> / 10 GB</p><span class="bar"></span></div>
+          <div class="u"><p class="b s">Minutes</p><p class="u__v"><span class="red">0</span> / Unlimited</p></div>
+          <div class="u"><p class="b s">Messages</p><p class="u__v"><span class="red">0</span> / Unlimited</p></div>
+        </div>
+        <p class="muted xs">All usage is estimated.</p>
+        <div class="wcard wcard--row"><div><p class="eyebrow">Plan</p><p class="b">Verizon Simplicity Plan</p></div><a href="#" class="link">Manage plan</a></div>
+        <div class="wcard"><div class="wcard--row"><p class="b">Products &amp; plan perks</p><a href="#" class="link">Manage</a></div><p class="perk"><span class="tag-yellow">Setup required</span>Disney+, Hulu, ESPN+ (With Ads)</p><a href="#" class="link">Shop products &amp; plan perks</a></div>
+        <div class="upg-black">
+          <div>
+            <p class="eyebrow eyebrow--w"><span class="reddot"></span>Just for you, <span data-bind="first">Chris</span></p>
+            <h3>Upgrade to a new phone when you're ready</h3>
+            <p>A members-only selection, picked for your account.</p>
+            <a href="#" class="btn btn--white">See new phones exclusively available for you</a>
+          </div>
+          <div class="phone-dark" aria-hidden="true"><span class="vcheck"></span></div>
+        </div>
+      </div>
+    </div>
+    <div data-slot="promos"></div>
+  </div>
+</section>
+
+</main>
+
+<template id="tpl-promos">
+  <section class="promos">
+    <h2 class="h-l2">Make the most of your plans</h2>
+    <div class="promos__grid">
+      <a href="#" class="promo"><div class="promo__img"><img src="assets/promo-1.webp" alt="" loading="lazy"><span>Up to $180/year in bill savings</span></div><div class="promo__body"><h3>Open a savings account with Openbank</h3><p>Santander Bank, N.A. Member FDIC.</p></div></a>
+      <a href="#" class="promo"><div class="promo__img"><img src="assets/promo-2.webp" alt="" loading="lazy"><span>Top accessory deals</span></div><div class="promo__body"><h3>Everyday savings</h3><p>Get our top accessory deals.</p></div></a>
+      <a href="#" class="promo"><div class="promo__img"><img src="assets/promo-3.webp" alt="" loading="lazy"><span>Level up your game</span></div><div class="promo__body"><h3>More ways to win</h3><p>Shop all your gaming favorites.</p></div></a>
+      <a href="#" class="promo"><div class="promo__img"><img src="assets/promo-4.webp" alt="" loading="lazy"><span>Bring it. Save.</span></div><div class="promo__body"><h3>Bring your own device and save.</h3><p>See what your phone is worth.</p></div></a>
+    </div>
+  </section>
+</template>
+
+<footer class="gf">
+  <div class="wrap gf__in">
+    <a href="#" class="logo logo--w" aria-label="Verizon home"><span>verizon</span><img src="assets/vz-check.svg" alt="" width="21" height="26"></a>
+    <nav class="gf__links" aria-label="Footer"><a href="#">Privacy</a><a href="#">Terms &amp; conditions</a><a href="#">Accessibility</a><a href="#">Contact us</a></nav>
+    <span class="gf__sp"></span>
+    <a href="#/thanks" class="restart" data-restart>Restart demo</a>
+    <span class="gf__c">© 2026 Verizon</span>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
