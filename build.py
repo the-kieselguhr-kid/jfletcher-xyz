@@ -763,7 +763,7 @@ def build_no_hello():
     body = """
 <span class="label"><a href="../index.html">Home</a></span>
 <h1>Don&rsquo;t say &lsquo;hello&rsquo;. Just tell me what you need.</h1>
-<p class="lede">&ldquo;The act of saying &lsquo;hello&rsquo; and letting a conversation hang with no request should be considered an act of terrorism on personal time.&rdquo;</p>
+<p class="lede">The act of saying &lsquo;hello&rsquo; and letting a conversation hang with no request should be considered an act of terrorism on personal time.</p>
 <div class="article reading" style="margin-top:44px">
 <p>This is a tribute and more cynical adjustment to <a href="https://nohello.net/en/">https://nohello.net/en/</a></p>
 <h2>Don&rsquo;t do this</h2>
@@ -781,6 +781,7 @@ def build_no_hello():
 <li>etc.</li>
 </ul>
 <p><strong>Just ask the question.</strong></p>
+<div class="mpost-art" style="border-top:1px solid #D8D5CE; padding-top:38px; margin:30px 0 44px"><img src="../images/no-hello-pencils.webp" alt="" style="width:260px"></div>
 <h2>Try this instead: opening and request in the same message</h2>
 """ + good + """
 <p>If it feels a bit too direct to simply say &ldquo;hi&rdquo; and ask the question, you can still preface your message with as many pleasantries as you see fit.</p>
