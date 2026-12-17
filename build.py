@@ -124,6 +124,7 @@ CSS = """
   .label { display: inline-block; margin-bottom: 16px; }
   .label a { color: #7A7A76; }
   .intro { margin-top: 20px; color: #6E6E6A; max-width: 600px; }
+  .lede { font-size: 26px; font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; color: #17191A; margin-top: 28px; max-width: 640px; }
   .meta { margin-top: 16px; color: #6E6E6A; font-size: 14px; }
   audio { display: block; margin: 0 0 48px; }
   .rows { list-style: none; margin-top: 56px; border-bottom: 1px solid #D8D5CE; }
@@ -553,6 +554,7 @@ def build_home(shows, arts):
 <h2 class="sec">{ICON_THOUGHT}Conversations from Sapient</h2>
 <ul class="rows" style="margin-top:0">
 <li class="showrow"><span class="main"><a class="title showlink" href="musings/index.html">Capturing interesting chats had over Teams</a></span></li>
+<li class="showrow"><span class="main"><a class="title showlink" href="no-hello/index.html">Don&rsquo;t say hello, tell me the need</a></span></li>
 </ul>"""
     body = f"""
 <h1>Joe.</h1>
@@ -747,6 +749,56 @@ def build_musings():
     return page("Conversations from Sapient - jfletcher.xyz", "Capturing interesting chats had over Teams.", body)
 
 
+def build_no_hello():
+    """'Don't say hello, tell me the need' - a version of nohello.net
+    (MIT-licensed, github.com/nohello-net/site) in this site's style.
+    Joe's own line replaces the original's phone-call opener, and the
+    original's closing / footer text is left off, per his brief.
+    Chat examples are Teams dark-mode screenshots (Dunbar / Joe) rendered by
+    ~/workspace/no-hello/make_images.py into images/no-hello-teams-*.png."""
+    bad = ('<figure><img src="../images/no-hello-teams-bad.png" '
+           'alt="Teams chat in dark mode: Dunbar says good morning, then twelve minutes later says hi, exchanges pleasantries with Joe, and only then asks what time they are meeting to send the client deliverables over tomorrow."></figure>')
+    good = ('<figure><img src="../images/no-hello-teams-good.png" '
+            'alt="Teams chat in dark mode: Dunbar asks in one message what time they need to send the client deliverables over tomorrow, and Joe replies 15:00 KSA time."></figure>')
+    body = """
+<span class="label"><a href="../index.html">Home</a></span>
+<h1>Don&rsquo;t say &lsquo;hello&rsquo;. Just tell me what you need.</h1>
+<p class="lede">&ldquo;The act of saying &lsquo;hello&rsquo; and letting a conversation hang with no request should be considered an act of terrorism on personal time.&rdquo;</p>
+<div class="article reading" style="margin-top:44px">
+<p>This is a tribute and more cynical adjustment to <a href="https://nohello.net/en/">https://nohello.net/en/</a></p>
+<h2>Don&rsquo;t do this</h2>
+""" + bad + """
+<p>People who do this are usually trying to be polite by not jumping straight into the request. The challenge is, for the most part at work, every chat is a request. No one is messaging simply to say hello. If I&rsquo;m away from my computer and come back to a message that says, &ldquo;Good morning.&rdquo; If I&rsquo;ve missed the person I don&rsquo;t know what they need and I don&rsquo;t know what to respond to - this only delays things for both parties.</p>
+<p>The overall result is lost productivity, and kind of annoying.</p>
+<p>Dunbar could have had the answer minutes sooner - or, if I&rsquo;m not immediately at my computer, could get the answer as soon as I&rsquo;m back. Instead we end up playing tag on Microsoft Teams or Slack.</p>
+<p>The same goes for:</p>
+<ul>
+<li>&ldquo;Hello, are you around?&rdquo;</li>
+<li>&ldquo;hi sophie - quick question.&rdquo;</li>
+<li>&ldquo;You got a sec?&rdquo;</li>
+<li>&ldquo;yt?&rdquo;</li>
+<li>&ldquo;ping&rdquo;</li>
+<li>etc.</li>
+</ul>
+<p><strong>Just ask the question.</strong></p>
+<h2>Try this instead: opening and request in the same message</h2>
+""" + good + """
+<p>If it feels a bit too direct to simply say &ldquo;hi&rdquo; and ask the question, you can still preface your message with as many pleasantries as you see fit.</p>
+<p>For example:</p>
+<ul>
+<li>&ldquo;hey man, what&rsquo;s up? also, any idea when that thing&rsquo;s due?&rdquo;</li>
+<li>&ldquo;Hi there! Hope you&rsquo;re well. Can you send me the latest client deck when you have a moment?&rdquo;</li>
+<li>&ldquo;hey, can you tell me when you&rsquo;re going to be able to send that proposal draft over?&rdquo;</li>
+<li>etc.</li>
+</ul>
+<p>This isn&rsquo;t trivial. And it&rsquo;s not rude. Get to the point.</p>
+<p>Asking your question before getting that initial reply also allows for asynchronous communication. If the other person is away, and you leave before they come back, they can still answer your question - instead of staring at a &ldquo;hello&rdquo; and wondering what they missed&hellip; see above.</p>
+<p>Just give the need - everyone is happier.</p>
+</div>"""
+    return page("Don\u2019t say \u2018hello\u2019. Just tell me what you need. - jfletcher.xyz",
+                "Please don't say just hello in chat. Say hello and tell me the need, in the same message.", body)
+
+
 def load_writings():
     """Mirrored Medium articles from ~/workspace/medium/articles/<slug>/article.json."""
     arts = []
@@ -909,6 +961,8 @@ def main():
     written += write_if_changed(SITE / "index.html", build_home(shows, arts))
     (SITE / "musings").mkdir(exist_ok=True)
     written += write_if_changed(SITE / "musings" / "index.html", build_musings())
+    (SITE / "no-hello").mkdir(exist_ok=True)
+    written += write_if_changed(SITE / "no-hello" / "index.html", build_no_hello())
 
     print("jfletcher.xyz podcast build")
     print("=" * 27)
@@ -924,7 +978,7 @@ def main():
         print(f"\nSKIPPED {s}")
     if arts:
         print(f"\nWritings: {len(arts)} article(s) mirrored; {w_written} file(s) changed")
-    total = sum(r[1] for r in report) + 2 + len(arts)
+    total = sum(r[1] for r in report) + 3 + len(arts)
     print(f"\nTotal: {total} pages (incl. home); {written} file(s) changed this run.")
     return 0
 
